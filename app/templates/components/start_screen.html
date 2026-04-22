@@ -1,48 +1,129 @@
 <div id="game-container">
-<div class="flex flex-col items-center justify-center min-h-full p-6" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f0f2e 100%);">
-    <div class="text-center max-w-sm animate-float-in">
-        <!-- Logo/Title with glow effect -->
-        <div class="mb-2">
-            <h1 class="text-5xl font-bold mb-1" style="
-                background: linear-gradient(135deg, #00d9ff 0%, #ff006e 50%, #00d9ff 100%);
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-                background-clip: text;
-                text-shadow: 0 0 30px rgba(0, 217, 255, 0.3);
-            ">SOC OPS</h1>
-            <p class="text-lg text-gray-500" style="letter-spacing: 0.15em;">SOCIAL BINGO</p>
+<div class="flex flex-col items-center justify-center min-h-full p-6 relative overflow-hidden" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f0f2e 100%);">
+    <!-- Animated background elements -->
+    <div class="absolute inset-0 opacity-30" style="
+        background: radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.15) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 80%, rgba(255, 0, 110, 0.15) 0%, transparent 50%);
+        animation: drift 15s ease-in-out infinite;
+    "></div>
+    
+    <!-- Floating particles -->
+    <div class="absolute top-20 left-10 w-32 h-32 rounded-full opacity-20" style="
+        background: radial-gradient(circle, rgba(0, 255, 136, 0.3) 0%, transparent 70%);
+        animation: float 6s ease-in-out infinite;
+    "></div>
+    <div class="absolute bottom-32 right-20 w-40 h-40 rounded-full opacity-15" style="
+        background: radial-gradient(circle, rgba(0, 217, 255, 0.3) 0%, transparent 70%);
+        animation: float 8s ease-in-out infinite reverse;
+    "></div>
+
+    <div class="relative z-10 w-full max-w-2xl">
+        <!-- Hero Section -->
+        <div class="text-center mb-12" style="animation: slideDown 0.8s ease-out;">
+            <!-- Decorative line top -->
+            <div style="height: 1px; background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.4), transparent); margin-bottom: 2rem;"></div>
+            
+            <!-- Main title with enhanced typography -->
+            <div class="mb-6">
+                <div style="animation: fadeInScale 0.8s ease-out 0.1s both;">
+                    <h1 class="text-6xl font-bold mb-2" style="
+                        background: linear-gradient(135deg, #00d9ff 0%, #ff006e 50%, #00d9ff 100%);
+                        -webkit-background-clip: text;
+                        -webkit-text-fill-color: transparent;
+                        background-clip: text;
+                        letter-spacing: -0.02em;
+                        text-shadow: 0 0 30px rgba(0, 217, 255, 0.3);
+                    ">SOC OPS</h1>
+                </div>
+                <div style="animation: fadeInScale 0.8s ease-out 0.2s both;">
+                    <p class="text-xl text-gray-500" style="letter-spacing: 0.12em; font-weight: 500;">SOCIAL BINGO</p>
+                </div>
+            </div>
+
+            <!-- Tagline with emphasis -->
+            <div style="animation: fadeInScale 0.8s ease-out 0.3s both; margin-bottom: 2rem;">
+                <p class="text-gray-500 text-lg" style="letter-spacing: 0.05em; max-width: 400px; margin: 0 auto; line-height: 1.6;">
+                    Break the ice at your next event. Meet new people through <span style="color: #00ff88; font-weight: 600;">engaging conversations</span>.
+                </p>
+            </div>
         </div>
 
-        <div style="height: 2px; background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.5), transparent); margin-bottom: 2rem;"></div>
-
-        <!-- Info card with neon styling -->
-        <div class="neon-card mb-8 p-6">
-            <h2 class="font-bold text-white mb-4 text-lg">HOW TO PLAY</h2>
-            <ul class="text-left text-gray-500 text-sm space-y-3">
-                <li class="flex items-start">
-                    <span class="text-green-600 mr-3 font-bold">→</span>
-                    <span>Find people who match the questions</span>
-                </li>
-                <li class="flex items-start">
-                    <span class="text-green-600 mr-3 font-bold">→</span>
-                    <span>Tap a square when you find a match</span>
-                </li>
-                <li class="flex items-start">
-                    <span class="text-green-600 mr-3 font-bold">→</span>
-                    <span>Get 5 in a row to win!</span>
-                </li>
-            </ul>
+        <!-- Feature Cards Grid -->
+        <div class="grid grid-cols-3 gap-3 mb-10" style="animation: slideUp 0.8s ease-out 0.4s both;">
+            <!-- Card 1 -->
+            <div class="neon-card p-5 text-center" style="animation: popIn 0.6s ease-out 0.5s both;">
+                <div class="text-3xl mb-3" style="animation: bounce 1s ease-in-out infinite;">🎯</div>
+                <h3 class="font-bold text-white text-sm mb-1">Find Matches</h3>
+                <p class="text-xs text-gray-600">Connect with people</p>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="neon-card p-5 text-center" style="animation: popIn 0.6s ease-out 0.6s both;">
+                <div class="text-3xl mb-3" style="animation: bounce 1s ease-in-out infinite; animation-delay: 0.2s;">✓</div>
+                <h3 class="font-bold text-white text-sm mb-1">Mark Squares</h3>
+                <p class="text-xs text-gray-600">Build your bingo card</p>
+            </div>
+            
+            <!-- Card 3 -->
+            <div class="neon-card p-5 text-center" style="animation: popIn 0.6s ease-out 0.7s both;">
+                <div class="text-3xl mb-3" style="animation: bounce 1s ease-in-out infinite; animation-delay: 0.4s;">🏆</div>
+                <h3 class="font-bold text-white text-sm mb-1">Get Five</h3>
+                <p class="text-xs text-gray-600">Win and celebrate!</p>
+            </div>
         </div>
 
-        <!-- Start button with maximum neon effect -->
+        <!-- How to Play Section -->
+        <div class="neon-card p-8 mb-10" style="animation: slideUp 0.8s ease-out 0.5s both;">
+            <h2 class="font-bold text-white mb-6 text-2xl text-center" style="letter-spacing: 0.05em;">HOW IT WORKS</h2>
+            
+            <div class="grid grid-cols-3 gap-4">
+                <!-- Step 1 -->
+                <div class="text-center">
+                    <div class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3" style="background: linear-gradient(135deg, #00d9ff 0%, #0099ff 100%); color: #0f172a; font-weight: 800; font-size: 1.25rem;">1</div>
+                    <p class="text-gray-500 text-sm leading-relaxed"><span style="color: #00ff88; font-weight: 600;">Read</span> the question on each square</p>
+                </div>
+
+                <!-- Arrow -->
+                <div class="flex items-center justify-center">
+                    <span class="text-green-600 text-2xl">→</span>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="text-center">
+                    <div class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3" style="background: linear-gradient(135deg, #ff006e 0%, #ff00ff 100%); color: #f1f5f9; font-weight: 800; font-size: 1.25rem;">2</div>
+                    <p class="text-gray-500 text-sm leading-relaxed"><span style="color: #00ff88; font-weight: 600;">Find</span> someone who matches</p>
+                </div>
+
+                <!-- Arrow -->
+                <div class="flex items-center justify-center">
+                    <span class="text-green-600 text-2xl">→</span>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="text-center">
+                    <div class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3" style="background: linear-gradient(135deg, #00ff88 0%, #00cc99 100%); color: #0f172a; font-weight: 800; font-size: 1.25rem;">3</div>
+                    <p class="text-gray-500 text-sm leading-relaxed"><span style="color: #00ff88; font-weight: 600;">Tap</span> the square</p>
+                </div>
+            </div>
+
+            <!-- Achievement note -->
+            <div class="mt-6 p-4 rounded-lg" style="background: rgba(0, 255, 136, 0.1); border: 1px solid rgba(0, 255, 136, 0.3);">
+                <p class="text-center text-green-600 text-sm" style="font-weight: 600;">🎉 Get 5 in a row (horizontal, vertical, or diagonal) to win!</p>
+            </div>
+        </div>
+
+        <!-- CTA Button with enhanced styling -->
         <button
             hx-post="/start"
             hx-target="#game-container"
             hx-swap="outerHTML"
-            class="w-full py-4 px-8 rounded-lg text-lg font-bold btn-neon transition-all active:scale-95"
-            style="letter-spacing: 0.1em;">
-            🚀 START GAME
+            class="w-full py-4 px-8 rounded-lg text-lg font-bold btn-neon transition-all active:scale-95 relative overflow-hidden"
+            style="letter-spacing: 0.1em; animation: slideUp 0.8s ease-out 0.7s both; box-shadow: 0 0 30px rgba(0, 217, 255, 0.6);">
+            <span class="relative z-10">🚀 START GAME</span>
         </button>
+
+        <!-- Decorative line bottom -->
+        <div style="height: 1px; background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.4), transparent); margin-top: 2rem;"></div>
     </div>
 </div>
 </div>
